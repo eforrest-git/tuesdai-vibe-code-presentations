@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Vibe-Code Presentations | TuesdAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a73e8;
+            --accent-blue: #3f4c79;
+            --accent-green: #34c759;
+            --accent-purple: #8b5cf6;
+            --warm-orange: #ff9500;
+            --light-bg: #f8f9fa;
+            --dark-text: #202124;
+            --light-text: #5f6368;
+            --border-color: #e8eaed;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+            --shadow-lg: 0 8px 24px rgba(0,0,0,0.16);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+            color: var(--dark-text);
+            background: linear-gradient(135deg, #f8f9fa 0%, #f0f4f8 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            border-bottom: 2px solid var(--border-color);
+            padding: 20px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .nav-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .progress-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .progress-dot.active {
+            background: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .progress-dot.completed {
+            background: var(--accent-green);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 40px;
+        }
+
+        /* Section Styles */
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--light-text);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .hero-subtext {
+            font-size: 16px;
+            color: var(--accent-green);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
+            border-left: 6px solid var(--primary);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .card.accent-green {
+            border-left-color: var(--accent-green);
+        }
+
+        .card.accent-purple {
+            border-left-color: var(--accent-purple);
+        }
+
+        .card-icon {
+            font-size: 40px;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--dark-text);
+        }
+
+        .card p {
+            color: var(--light-text);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .card-meta {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            font-size: 13px;
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Tool Section */
+        .tool-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .tool-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .tool-icon {
+            font-size: 48px;
+            width: 70px;
+            height: 70px;
+            background: var(--light-bg);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tool-header h2 {
+            font-size: 36px;
+            color: var(--dark-text);
+        }
+
+        .tool-tagline {
+            font-size: 16px;
+            color: var(--light-text);
+            margin-top: 8px;
+        }
+
+        /* Two Column Layout */
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .column h3 {
+            font-size: 20px;
+            margin-bottom: 16px;
+            color: var(--dark-text);
+        }
+
+        .column ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .column li {
+            padding: 12px 0;
+            padding-left: 28px;
+            position: relative;
+            color: var(--light-text);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .column li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .column li.warning:before {
+            content: "•";
+            color: var(--warm-orange);
+        }
+
+        /* Use Case Table */
+        .use-case-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: var(--light-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .use-case-table th {
+            background: var(--accent-blue);
+            color: white;
+            padding: 16px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .use-case-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 15px;
+        }
+
+        .use-case-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .use-case-table tr:hover {
+            background: white;
+        }
+
+        .use-case-table .best-for {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+
+        /* Demo Section */
+        .demo {
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary));
+            color: white;
+            border-radius: 12px;
+            padding: 32px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: var(--shadow-md);
+        }
+
+        .demo h4 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .demo p {
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* CTA Button Grid */
+        .cta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light-bg);
+        }
+
+        .btn-nav {
+            margin-top: 40px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-nav button {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 2px solid var(--border-color);
+            background: white;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav button:hover:not(:disabled) {
+            background: var(--light-bg);
+            border-color: var(--primary);
+        }
+
+        .btn-nav button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Challenge Section */
+        .challenge {
+            background: linear-gradient(135deg, var(--warm-orange), #ff6b35);
+            color: white;
+            border-radius: 16px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .challenge h3 {
+            font-size: 28px;
+            margin-bottom: 16px;
+        }
+
+        .challenge p {
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 600px;
+            margin: 0 auto 24px;
+            opacity: 0.95;
+        }
+
+        .challenge input {
+            width: 100%;
+            max-width: 500px;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            margin-bottom: 16px;
+        }
+
+        /* Keyboard Navigation Helper */
+        .keyboard-hint {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: var(--accent-blue);
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 20px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .tool-section {
+                padding: 24px;
+            }
+
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 16px 20px;
+            }
+
+            .header-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+
+        /* Quote Style */
+        .quote {
+            font-size: 18px;
+            font-style: italic;
+            color: var(--light-text);
+            border-left: 4px solid var(--primary);
+            padding-left: 20px;
+            margin: 24px 0;
+            line-height: 1.8;
+        }
+
+        /* Highlight Text */
+        .highlight {
+            background: linear-gradient(120deg, rgba(26, 115, 232, 0.1), rgba(139, 92, 246, 0.1));
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-icon">✨</div>
+            <div>
+                <div class="logo">How to Vibe-Code Presentations</div>
+                <div style="font-size: 12px; color: var(--light-text); margin-top: 4px;">by TuesdAI</div>
+            </div>
+        </div>
+        <div class="nav-dots" id="navDots"></div>
+    </header>
+
+    <div class="container">
+        <!-- Section 1: Intro -->
+        <section class="section active" data-section="0">
+            <div class="hero">
+                <div class="hero-subtext">Welcome to TuesdAI</div>
+                <h1>We've all built slide decks people forget.</h1>
+                <p class="quote">What if your "presentation" was an app, a workflow, or something people actually interact with?</p>
+                <h2 style="color: var(--primary); font-size: 28px; margin: 30px 0; font-weight: 600;">That's vibe-coding.</h2>
+                <p style="font-size: 18px; color: var(--light-text); max-width: 750px; margin: 30px auto;">You describe what you want in plain English. AI helps you build the experience, not just the slides. Today, we'll show you three ways to do it.</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-icon">🛠️</div>
+                    <h3>GitHub Copilot</h3>
+                    <p>For hands-on builders. Create custom web apps and presentations as code.</p>
+                    <div class="card-meta">Best for: Technical folks</div>
+                </div>
+                <div class="card accent-green">
+                    <div class="card-icon">⚡</div>
+                    <h3>Copilot Cowork</h3>
+                    <p>For fast orchestration. Let AI coordinate documents, decks, and outcomes.</p>
+                    <div class="card-meta">Best for: Speed + coordination</div>
+                </div>
+                <div class="card accent-purple">
+                    <div class="card-icon">🎨</div>
+                    <h3>Copilot App Builder</h3>
+                    <p>For visual creators. Replace slides with interactive dashboards and apps.</p>
+                    <div class="card-meta">Best for: Everyone (✅ Recommended)</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="color: var(--light-text); margin-bottom: 20px;">Ready to explore? Let's dive in.</p>
+                <button class="btn btn-primary" onclick="nextSection()">Start the Journey →</button>
+            </div>
+        </section>
+
+        <!-- Section 2: GitHub Copilot -->
+        <section class="section" data-section="1">
+            <div class="tool-section">
+                <div class="tool-header">
+                    <div class="tool-icon">💻</div>
+                    <div>
+                        <h2>GitHub Copilot</h2>
+                        <div class="tool-tagline">Build code-based presentations with AI assistance</div>
+                    </div>
+                </div>
+
+                <div class="two-column">
+                    <div class="column">
+                        <h3>What You Can Build</h3>
+                        <ul>
+                            <li>Interactive web applications</li>
+                            <li>Code-based slide decks</li>
+                            <li>Custom presentations (HTML/CSS/JS)</li>
+                            <li>Data visualization sites</li>
+                            <li>Local demos you can screenshare</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Why Choose Copilot?</h3>
+                        <ul>
+                            <li>Full customization & control</li>
+                            <li>Code lives in your repos</li>
+                            <li>Version-controlled & editable</li>
+                            <li>Shareable via deployment</li>
+                            <li>Feels more "alive" than PowerPoint</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 16px;">Best For:</h3>
+                    <p style="color: var(--light-text); font-size: 15px; line-height: 1.7;">You're comfortable with code (or want to learn). You like building things, not just consuming them. You want a polished, deployable presentation.</p>
+                </div>
+
+                <div class="demo">
+                    <h4>🎬 LIVE DEMO TIME</h4>
+                    <p>Setting up GitHub Copilot in VS Code & building your first interactive presentation</p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 16px;">Getting Started</h3>
+                    <ol style="padding-left: 20px; color: var(--light-text); font-size: 15px; line-height: 1.8; list-style: decimal;">
+                        <li>Get a GitHub Copilot license (ask your manager or admin)</li>
+                        <li>Install VS Code (free)</li>
+                        <li>Install the GitHub Copilot extension</li>
+                        <li>Open a new folder and describe what you want</li>
+                        <li>Copilot helps you build it</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 20px; padding: 20px; background: var(--light-bg); border-radius: 8px;">
+                    <strong style="color: var(--dark-text);">💡 Pro Tip:</strong>
+                    <p style="color: var(--light-text); font-size: 14px; margin-top: 8px;">Deployment is optimization, not ideation. Today is about creation. You can always share a local app via screenshare, or learn cloud deployment later.</p>
+                </div>
+            </div>
+
+            <div class="btn-nav">
+                <button onclick="prevSection()">← Back</button>
+                <button onclick="nextSection()">Next: Copilot Cowork →</button>
+            </div>
+        </section>
+
+        <!-- Section 3: Copilot Cowork -->
+        <section class="section" data-section="2">
+            <div class="tool-section">
+                <div class="tool-header">
+                    <div class="tool-icon">⚡</div>
+                    <div>
+                        <h2>Copilot Cowork</h2>
+                        <div class="tool-tagline">Orchestrate entire workflows and documents with AI</div>
+                    </div>
+                </div>
+
+                <p style="color: var(--light-text); font-size: 16px; line-height: 1.8; margin-bottom: 24px;"><strong>Cowork</strong> is different. It doesn't just make slides—it figures out whether you need slides at all.</p>
+
+                <div class="two-column">
+                    <div class="column">
+                        <h3>What Cowork Does</h3>
+                        <ul>
+                            <li>Understands your outcome</li>
+                            <li>Creates documents, decks, spreadsheets</li>
+                            <li>Sends emails & schedules meetings</li>
+                            <li>Coordinates across Word, Excel, PowerPoint</li>
+                            <li>Decides the right format for you</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>What Cowork Cannot Do</h3>
+                        <ul class="warning">
+                            <li class="warning">Build deployable web apps</li>
+                            <li class="warning">Create custom code (stays local)</li>
+                            <li class="warning">Work outside Microsoft 365</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 16px;">Best For:</h3>
+                    <p style="color: var(--light-text); font-size: 15px; line-height: 1.7;">You want speed + orchestration. You need multiple artifacts (docs, slides, summaries). You're okay with Microsoft 365 tools. You want Copilot to decide the format.</p>
+                </div>
+
+                <table class="use-case-table">
+                    <thead>
+                        <tr>
+                            <th>Your Request</th>
+                            <th>What Cowork Creates</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>"Prepare a client briefing"</strong></td>
+                            <td>PowerPoint deck + summary document + meeting invite</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"I need a Q3 strategy"</strong></td>
+                            <td>Strategy document + project timeline + budget spreadsheet</td>
+                        </tr>
+                        <tr>
+                            <td><strong>"Create a sales presentation"</strong></td>
+                            <td>Polished PowerPoint OR interactive web app</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="demo">
+                    <h4>🎬 LIVE DEMO TIME</h4>
+                    <p>Asking Cowork to prepare a client briefing and watching it create documents in real-time</p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 16px;">How It Works</h3>
+                    <ol style="padding-left: 20px; color: var(--light-text); font-size: 15px; line-height: 1.8; list-style: decimal;">
+                        <li>You make an outcome-based request (e.g., "prepare a client briefing")</li>
+                        <li>Cowork analyzes what you need</li>
+                        <li>It creates the right documents across Microsoft 365</li>
+                        <li>You approve each action before it happens</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="btn-nav">
+                <button onclick="prevSection()">← Back: GitHub Copilot</button>
+                <button onclick="nextSection()">Next: App Builder →</button>
+            </div>
+        </section>
+
+        <!-- Section 4: Copilot App Builder -->
+        <section class="section" data-section="3">
+            <div class="tool-section">
+                <div class="tool-header">
+                    <div class="tool-icon">🎨</div>
+                    <div>
+                        <h2>Copilot App Builder</h2>
+                        <div class="tool-tagline" style="color: var(--accent-green);">✅ Recommended</div>
+                    </div>
+                </div>
+
+                <p style="color: var(--light-text); font-size: 16px; line-height: 1.8; margin-bottom: 24px;">App Builder lets you replace static slides with <span class="highlight">live, interactive experiences</span>. No coding required—just describe what you want.</p>
+
+                <div class="two-column">
+                    <div class="column">
+                        <h3>What App Builder Creates</h3>
+                        <ul>
+                            <li>Interactive dashboards</li>
+                            <li>Live data visualizations</li>
+                            <li>Project trackers & tools</li>
+                            <li>Shareable web apps (via link)</li>
+                            <li>Connected to Microsoft Lists</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Why It's Different</h3>
+                        <ul>
+                            <li>No "next slide" needed</li>
+                            <li>Real data, real interaction</li>
+                            <li>People explore at their own pace</li>
+                            <li>Easy to share & collaborate</li>
+                            <li>Professional & polished</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 16px;">Best For:</h3>
+                    <p style="color: var(--light-text); font-size: 15px; line-height: 1.7;">Everyone. Literally. You don't need to code. You don't need technical skills. You just need to describe what you want.</p>
+                </div>
+
+                <table class="use-case-table">
+                    <thead>
+                        <tr>
+                            <th>Instead of This...</th>
+                            <th>Build This...</th>
+                            <th>Why It's Better</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>20-slide deck</strong></td>
+                            <td><strong>Interactive dashboard</strong></td>
+                            <td>People find what they need, no flipping through slides</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Static sales data</strong></td>
+                            <td><strong>Live sales tracker</strong></td>
+                            <td>Real-time insights, always current</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Project roadmap slide</strong></td>
+                            <td><strong>Interactive timeline app</strong></td>
+                            <td>Stakeholders can click, filter, and explore</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Boring process doc</strong></td>
+                            <td><strong>Step-by-step flow app</strong></td>
+                            <td>Interactive guides people can work through</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="demo">
+                    <h4>🎬 LIVE DEMO TIME</h4>
+                    <p>Building and sharing an interactive presentation app—no code, just vibes</p>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3 style="margin-bottom: 16px;">Getting Started (It's Easy!)</h3>
+                    <ol style="padding-left: 20px; color: var(--light-text); font-size: 15px; line-height: 1.8; list-style: decimal;">
+                        <li>Open Microsoft Copilot App Builder</li>
+                        <li>Describe what you want in plain English</li>
+                        <li>Watch it build your app in real-time</li>
+                        <li>Customize if you like (optional)</li>
+                        <li>Share via link—done!</li>
+                    </ol>
+                </div>
+
+                <div style="margin-top: 20px; padding: 20px; background: linear-gradient(135deg, rgba(52, 199, 89, 0.1), rgba(51, 204, 102, 0.1)); border-radius: 8px; border-left: 4px solid var(--accent-green);">
+                    <strong style="color: var(--dark-text);">💡 Why Everyone Loves App Builder</strong>
+                    <p style="color: var(--light-text); font-size: 14px; margin-top: 8px;">Instead of presenting a deck, you present a <em>living app</em>. Your audience can interact, explore, and find exactly what they need. It feels futuristic, but it's actually simpler than PowerPoint.</p>
+                </div>
+            </div>
+
+            <div class="btn-nav">
+                <button onclick="prevSection()">← Back: Copilot Cowork</button>
+                <button onclick="nextSection()">Next: Quick Comparison →</button>
+            </div>
+        </section>
+
+        <!-- Section 5: Comparison -->
+        <section class="section" data-section="4">
+            <div class="tool-section">
+                <h2 style="text-align: center; margin-bottom: 40px; font-size: 32px;">Which Tool Should You Use?</h2>
+
+                <table class="use-case-table" style="font-size: 14px;">
+                    <thead>
+                        <tr>
+                            <th>If You Want To...</th>
+                            <th class="best-for">← USE THIS TOOL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Move fast, coordinate multiple documents & tasks</strong></td>
+                            <td class="best-for"><strong>Copilot Cowork</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Build something fully custom & technical</strong></td>
+                            <td class="best-for"><strong>GitHub Copilot</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Replace slides with an interactive app (NO coding)</strong></td>
+                            <td class="best-for"><strong>Copilot App Builder ✅</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Get a live dashboard people can explore</strong></td>
+                            <td class="best-for"><strong>Copilot App Builder ✅</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Make something shareable & professional</strong></td>
+                            <td class="best-for"><strong>Copilot App Builder ✅</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div style="margin-top: 40px; padding: 32px; background: linear-gradient(135deg, var(--accent-blue), var(--primary)); border-radius: 12px; color: white; text-align: center;">
+                    <h3 style="margin-bottom: 16px; font-size: 24px;">The Bottom Line</h3>
+                    <p style="font-size: 16px; line-height: 1.8; max-width: 700px; margin: 0 auto;">
+                        <strong>GitHub Copilot</strong> = hands-on execution<br>
+                        <strong>Copilot Cowork</strong> = outcome orchestration<br>
+                        <strong>Copilot App Builder</strong> = no-code, everyone wins ✨
+                    </p>
+                </div>
+
+                <div style="margin-top: 30px; padding: 20px; background: var(--light-bg); border-radius: 8px;">
+                    <h4 style="color: var(--dark-text); margin-bottom: 12px;">Common Question: "Can I combine all three?"</h4>
+                    <p style="color: var(--light-text); font-size: 15px; line-height: 1.6;">Absolutely! Use Cowork to create initial documents, use App Builder for the interactive experience, and use GitHub Copilot for custom-coded features. You're not locked into one path.</p>
+                </div>
+            </div>
+
+            <div class="btn-nav">
+                <button onclick="prevSection()">← Back</button>
+                <button onclick="nextSection()">Next: Your Challenge →</button>
+            </div>
+        </section>
+
+        <!-- Section 6: Challenge & Closing -->
+        <section class="section" data-section="5">
+            <div class="challenge">
+                <h3>🎯 Your Challenge</h3>
+                <p>Think of a presentation you've given recently—or one you need to give soon.</p>
+                <p><strong>Ask yourself:</strong> Could this have been an interactive app instead of slides? Could your audience have *explored* instead of *listened*?</p>
+                <input type="text" id="challengeInput" placeholder="What presentation would you rebuild? (optional share)" style="display: none;">
+            </div>
+
+            <div class="tool-section" style="text-align: center;">
+                <h2 style="margin-bottom: 30px;">You're Ready to Vibe-Code</h2>
+                <p style="font-size: 18px; color: var(--light-text); margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">
+                    You now know three powerful ways to build presentations that people actually want to engage with. The best part? You don't need to be a coder. You just need to describe what you want, and AI does the rest.
+                </p>
+
+                <div class="cta-grid" style="margin: 40px 0;">
+                    <button class="btn btn-primary" onclick="window.location.href='#'">Get GitHub Copilot</button>
+                    <button class="btn btn-primary" onclick="window.location.href='#'">Open Copilot App Builder</button>
+                    <button class="btn btn-primary" onclick="window.location.href='#'">Learn about Cowork</button>
+                </div>
+
+                <div style="margin-top: 40px; padding: 24px; background: var(--light-bg); border-radius: 12px;">
+                    <h4 style="color: var(--dark-text); margin-bottom: 12px;">Questions?</h4>
+                    <p style="color: var(--light-text); font-size: 15px;">
+                        Reach out to your manager or admin. Help is in Slack under #copilot-help.
+                    </p>
+                </div>
+
+                <div style="margin-top: 40px; padding: 32px; background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(26, 115, 232, 0.1)); border-radius: 12px;">
+                    <p style="font-size: 17px; color: var(--dark-text); font-style: italic; line-height: 1.8;">
+                        "You don't need to be perfect. You just need to vibe with it. Build, experiment, iterate. That's the whole point."
+                    </p>
+                    <p style="color: var(--accent-purple); font-weight: 600; margin-top: 12px;">— The TuesdAI Team</p>
+                </div>
+            </div>
+
+            <div class="btn-nav">
+                <button onclick="prevSection()">← Back: Comparison</button>
+                <button onclick="goToSection(0)">Start Over</button>
+            </div>
+        </section>
+    </div>
+
+    <div class="keyboard-hint">
+        ← → or Click the dots to navigate
+    </div>
+
+    <script>
+        let currentSection = 0;
+        const sections = document.querySelectorAll('.section');
+        const totalSections = sections.length;
+
+        // Create navigation dots
+        function createNavDots() {
+            const navDots = document.getElementById('navDots');
+            for (let i = 0; i < totalSections; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'progress-dot';
+                if (i === 0) dot.classList.add('active');
+                dot.onclick = () => goToSection(i);
+                navDots.appendChild(dot);
+            }
+        }
+
+        function goToSection(n) {
+            if (n < 0 || n >= totalSections) return;
+            
+            sections[currentSection].classList.remove('active');
+            currentSection = n;
+            sections[currentSection].classList.add('active');
+            
+            updateNavDots();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextSection() {
+            if (currentSection < totalSections - 1) {
+                goToSection(currentSection + 1);
+            }
+        }
+
+        function prevSection() {
+            if (currentSection > 0) {
+                goToSection(currentSection - 1);
+            }
+        }
+
+        function updateNavDots() {
+            const dots = document.querySelectorAll('.progress-dot');
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active', 'completed');
+                if (i < currentSection) {
+                    dot.classList.add('completed');
+                } else if (i === currentSection) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSection();
+            if (e.key === 'ArrowLeft') prevSection();
+        });
+
+        // Initialize
+        createNavDots();
+    </script>
+</body>
+</html>
